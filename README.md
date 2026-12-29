@@ -6,8 +6,6 @@ A small PyTorch U-Net experiment for segmenting AI4Mars rover images and explori
 
 ## Visual demo
 
-## Visual demo
-
 ![Mars terrain segmentation and heuristic risk output](mars_terrain_demo.png)
 
 ## Run the notebook
