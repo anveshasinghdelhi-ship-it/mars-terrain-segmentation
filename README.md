@@ -1,2 +1,67 @@
-# mars-terrain-segmentation
-PyTorch U-Net experiment for AI4Mars terrain segmentation and heuristic risk mapping.
+# Mars Terrain Segmentation and Risk Assessment
+
+A small PyTorch U-Net experiment for segmenting AI4Mars rover images and exploring a heuristic terrain-risk map.
+
+> This is an experiment, not rover navigation or safety software.
+
+## Dataset
+
+The original [AI4Mars dataset](https://data.nasa.gov/dataset/ai4mars-a-dataset-for-terrain-aware-autonomous-driving-on-mars) is from NASA/JPL. This MVP uses the Curiosity-focused AI4Mars v0.1 data from the [Hugging Face Parquet mirror](https://huggingface.co/datasets/hassanjbara/AI4MARS).
+
+- One training shard: 1,395 rows; 1,031 usable image-mask pairs
+- Split: 824 training and 207 validation pairs
+- `test_min3`: 322 rows
+- Images and masks resized to 256 × 256
+- Mask value `255` is unlabeled and ignored during loss and metrics
+- Raw dataset files are not included
+
+## Model
+
+- Compact PyTorch U-Net, 482,788 parameters
+- Four classes: soil, bedrock, sand, big rock
+- AdamW, learning rate `0.001`, batch size 8, three epochs
+- Cross-entropy with `ignore_index=255`
+- Weighted run uses normalized inverse-square-root class weights from training pixels
+
+## Results
+
+### Matched validation comparison
+
+| Run | Best epoch | Mean IoU | Mean Dice | Big-rock IoU |
+|---|---:|---:|---:|---:|
+| Unweighted control | 2 | 0.3274 | 0.4499 | 0.0399 |
+| Class-weighted | 2 | 0.4734 | 0.6041 | 0.1135 |
+
+Weighted-model validation precision / recall:
+
+| Class | Precision | Recall |
+|---|---:|---:|
+| Soil | 0.8470 | 0.6760 |
+| Bedrock | 0.8620 | 0.8352 |
+| Sand | 0.5423 | 0.7027 |
+| Big rock | 0.1227 | 0.6016 |
+
+### Initial unweighted test baseline
+
+Mean IoU: `0.3040` · Mean Dice: `0.4313`
+
+The test split was used for an initial unweighted baseline before the weighted experiment. The weighted model was evaluated on validation only. Treat the initial test result as exploratory, not an untouched final estimate.
+
+## Heuristic risk experiment
+
+- Soil and bedrock → low risk
+- Sand → medium risk
+- Big rock → high risk
+
+Weighted-model validation precision / recall: low `0.9435 / 0.8557`, medium `0.5423 / 0.7027`, high `0.1227 / 0.6016`.
+
+This mapping is an assumption, not a validated rover safety rule. High-risk regions are possible hazards for review. The model does not account for slope, geometry, rover mechanics, or mission-planning constraints.
+
+## Limitations
+
+Only one training shard was used, training lasted three epochs at 256 × 256, and big-rock precision remains low. Results should not be generalized to rover deployment.
+
+## Sources
+
+- [NASA/JPL AI4Mars](https://data.nasa.gov/dataset/ai4mars-a-dataset-for-terrain-aware-autonomous-driving-on-mars)
+- [AI4MARS Parquet mirror](https://huggingface.co/datasets/hassanjbara/AI4MARS)
