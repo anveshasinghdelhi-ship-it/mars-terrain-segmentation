@@ -3,6 +3,13 @@
 A small PyTorch U-Net experiment for segmenting AI4Mars rover images and exploring a heuristic terrain-risk map.
 
 > This is an experiment, not rover navigation or safety software.
+## Visual demo
+
+![Mars terrain segmentation and heuristic risk output](mars_terrain_demo.png)
+
+## Run the notebook
+
+[Open the experiment in Google Colab](https://colab.research.google.com/github/anveshasinghdelhi-ship-it/mars-terrain-segmentation/blob/main/mars_terrain_experiment.ipynb)
 
 ## Dataset
 
