@@ -36,17 +36,17 @@ The original [AI4Mars dataset](https://data.nasa.gov/dataset/ai4mars-a-dataset-f
 
 | Run | Best epoch | Mean IoU | Mean Dice | Big-rock IoU |
 |---|---:|---:|---:|---:|
-| Unweighted control | 2 | 0.3274 | 0.4499 | 0.0399 |
-| Class-weighted | 2 | 0.4734 | 0.6041 | 0.1135 |
+| Unweighted control | 3 | 0.4110 | 0.5189 | 0.0000 |
+| Class-weighted | 2 | 0.4150 | 0.5515 | 0.0881 |
 
-Weighted-model validation precision / recall:
+Class-weighted model validation precision / recall:
 
 | Class | Precision | Recall |
 |---|---:|---:|
-| Soil | 0.8470 | 0.6760 |
-| Bedrock | 0.8620 | 0.8352 |
-| Sand | 0.5423 | 0.7027 |
-| Big rock | 0.1227 | 0.6016 |
+| Soil | 0.9209 | 0.4816 |
+| Bedrock | 0.8094 | 0.8035 |
+| Sand | 0.4814 | 0.8137 |
+| Big rock | 0.0932 | 0.6192 |
 
 ### Initial unweighted test baseline
 
@@ -60,7 +60,7 @@ The test split was used for an initial unweighted baseline before the weighted e
 - Sand → medium risk
 - Big rock → high risk
 
-Weighted-model validation precision / recall: low `0.9435 / 0.8557`, medium `0.5423 / 0.7027`, high `0.1227 / 0.6016`.
+Weighted-model validation precision / recall: low `0.9641 / 0.7926`, medium `0.4814 / 0.8137`, high `0.0932 / 0.6192`.
 
 This mapping is an assumption, not a validated rover safety rule. High-risk regions are possible hazards for review. The model does not account for slope, geometry, rover mechanics, or mission-planning constraints.
 
