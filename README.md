@@ -33,27 +33,21 @@ The original [AI4Mars dataset](https://data.nasa.gov/dataset/ai4mars-a-dataset-f
 
 ## Results
 
-### Matched validation comparison
+Test metrics are mean ± standard deviation across three training seeds. The test groups were kept separate from training and validation groups in this run.
 
-| Run | Best epoch | Mean IoU | Mean Dice | Big-rock IoU |
-|---|---:|---:|---:|---:|
-| Unweighted control | 3 | 0.4110 | 0.5189 | 0.0000 |
-| Class-weighted | 2 | 0.4150 | 0.5515 | 0.0881 |
-
-Class-weighted model validation precision / recall:
-
-| Class | Precision | Recall |
+| Variant | Test mean IoU | Test mean Dice |
 |---|---:|---:|
-| Soil | 0.9209 | 0.4816 |
-| Bedrock | 0.8094 | 0.8035 |
-| Sand | 0.4814 | 0.8137 |
-| Big rock | 0.0932 | 0.6192 |
+| Unweighted | 0.5418 ± 0.0179 | 0.6252 ± 0.0130 |
+| Class-weighted | 0.5782 ± 0.0314 | 0.7023 ± 0.0208 |
 
-### Initial unweighted test baseline
+| Terrain | Unweighted IoU | Weighted IoU | Weighted precision | Weighted recall |
+|---|---:|---:|---:|---:|
+| Soil | 0.7712 ± 0.0229 | 0.7301 ± 0.0689 | 0.8434 ± 0.0188 | 0.8439 ± 0.0785 |
+| Bedrock | 0.8279 ± 0.0126 | 0.7978 ± 0.0091 | 0.9160 ± 0.0403 | 0.8633 ± 0.0471 |
+| Sand | 0.5681 ± 0.0371 | 0.5647 ± 0.0968 | 0.6764 ± 0.0731 | 0.7710 ± 0.1038 |
+| Big rock | 0.0000 ± 0.0000 | 0.2201 ± 0.0253 | 0.2918 ± 0.0931 | 0.5333 ± 0.1182 |
 
-Mean IoU: `0.3040` · Mean Dice: `0.4313`
-
-The test split was used for an initial unweighted baseline before the weighted experiment. The weighted model was evaluated on validation only. Treat the initial test result as exploratory, not an untouched final estimate.
+The weighted model improves big-rock detection while trading away some performance on the other terrain classes.
 
 ## Heuristic risk experiment
 
