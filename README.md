@@ -14,13 +14,15 @@ A small PyTorch U-Net experiment for segmenting AI4Mars rover images and explori
 
 ## Dataset
 
-The original [AI4Mars dataset](https://data.nasa.gov/dataset/ai4mars-a-dataset-for-terrain-aware-autonomous-driving-on-mars) is from NASA/JPL. This MVP uses the Curiosity-focused AI4Mars v0.1 data from the [Hugging Face Parquet mirror](https://huggingface.co/datasets/hassanjbara/AI4MARS).
+The original [AI4Mars dataset](https://data.nasa.gov/dataset/ai4mars-a-dataset-for-terrain-aware-autonomous-driving-on-mars) is from NASA/JPL. This experiment uses the Curiosity-focused AI4Mars v0.1 data from the [Hugging Face Parquet mirror](https://huggingface.co/datasets/hassanjbara/AI4MARS).
 
-- One training shard: 1,395 rows; 1,031 usable image-mask pairs
-- Split: 824 training and 207 validation pairs
-- `test_min3`: 322 rows
+- Used three of the 13 training shards: 4,185 rows total and 3,401 usable image-mask pairs
+- Split images into training, validation, and held-out test sets by rover site-drive group, preventing a location group from crossing splits
+- Split sizes: 2,454 training, 506 validation, and 441 test pairs across 937 groups; no site-drive groups were shared between splits
+- The test set is held out within this experiment. Shard 0 appeared in earlier exploratory runs, so this is not an untouched project-wide test set
+- An earlier exploratory baseline used `test_min3` (322 rows); the results below use the grouped test split described above
 - Images and masks resized to 256 × 256
-- Mask value `255` is unlabeled and ignored during loss and metrics
+- Mask value `255` is unlabelled and ignored during loss and metrics
 - Raw dataset files are not included
 
 ## Model
