@@ -27,15 +27,17 @@ The original [AI4Mars dataset](https://data.nasa.gov/dataset/ai4mars-a-dataset-f
 
 ## Model
 
-- Compact PyTorch U-Net, 482,788 parameters
-- Four classes: soil, bedrock, sand, big rock
-- AdamW, learning rate `0.001`, batch size 8, three epochs
-- Cross-entropy with `ignore_index=255`
-- Weighted run uses normalized inverse-square-root class weights from training pixels
+- Compact PyTorch U-Net with 482,788 parameters
+- Four classes: soil, bedrock, sand, and big rock
+- Images resized to 256 × 256; batch size 8
+- AdamW optimizer with learning rate `0.001`
+- Compared unweighted cross-entropy with training-only class-weighted cross-entropy; ignored mask value `255`
+- Up to 8 epochs with early stopping; best checkpoint selected by validation mean IoU
+- Three training seeds: `42`, `123`, and `2027`
 
 ## Results
 
-Test metrics are mean ± standard deviation across three training seeds. The test groups were kept separate from training and validation groups in this run.
+Test metrics are mean ± standard deviation across three training seeds.
 
 | Variant | Test mean IoU | Test mean Dice |
 |---|---:|---:|
@@ -49,7 +51,7 @@ Test metrics are mean ± standard deviation across three training seeds. The tes
 | Sand | 0.5681 ± 0.0371 | 0.5647 ± 0.0968 | 0.6764 ± 0.0731 | 0.7710 ± 0.1038 |
 | Big rock | 0.0000 ± 0.0000 | 0.2201 ± 0.0253 | 0.2918 ± 0.0931 | 0.5333 ± 0.1182 |
 
-The weighted model improves big-rock detection while trading away some performance on the other terrain classes.
+Class weighting improves big-rock segmentation while reducing IoU for soil, bedrock, and sand.
 
 ## Heuristic risk experiment
 
@@ -57,13 +59,24 @@ The weighted model improves big-rock detection while trading away some performan
 - Sand → medium risk
 - Big rock → high risk
 
-Weighted-model validation precision / recall: low `0.9641 / 0.7926`, medium `0.4814 / 0.8137`, high `0.0932 / 0.6192`.
+On the held-out test split, the selected class-weighted run (seed `42`, selected by validation mean IoU) had:
 
-This mapping is an assumption, not a validated rover safety rule. High-risk regions are possible hazards for review. The model does not account for slope, geometry, rover mechanics, or mission-planning constraints.
+| Risk class | Precision | Recall |
+|---|---:|---:|
+| Low | 0.9761 | 0.9371 |
+| Medium | 0.7552 | 0.8640 |
+| High | 0.2364 | 0.5832 |
+
+This mapping is a heuristic, not a validated rover safety rule. High-risk precision is low, so many flagged pixels may be false alarms. The model does not account for slope, geometry, rover mechanics, or mission-planning constraints.
 
 ## Limitations
 
-Only one training shard was used, training lasted three epochs at 256 × 256, and big-rock precision remains low. Results should not be generalized to rover deployment.
+- Uses three of the 13 training shards, not the full AI4Mars dataset
+- The test split is group-disjoint within this run, but shard 0 appeared in earlier exploratory experiments
+- Results cover three seeds and a small U-Net trained for up to eight epochs
+- Big-rock detection improved with class weighting, but high-risk precision remains low
+- The risk mapping is heuristic and has not been validated against rover safety outcomes
+- This experiment is not suitable for rover navigation or deployment
 
 ## Sources
 
